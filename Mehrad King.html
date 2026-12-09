@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mehrad King | پلتفرم هوشمند</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f3f0e8;
+            --primary-orange: #c96f4a; /* نارنجی مات‌تر */
+            --primary-orange-hover: #b35d3a;
+            --primary-orange-soft: rgba(201, 111, 74, 0.1);
+            --text-dark: #1a1a1a;
+            --text-muted: #6b6b6b;
+            --glass-bg: rgba(255, 255, 255, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.7);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+            --card-radius: 20px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        /* --- انیمیشن پس‌زمینه --- */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            background: var(--primary-orange);
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.08;
+            animation: float 14s infinite ease-in-out alternate;
+        }
+
+        .blob:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            top: -150px;
+            right: -150px;
+            animation-delay: 0s;
+        }
+
+        .blob:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            bottom: -100px;
+            left: -100px;
+            animation-delay: -5s;
+            background: #d4a373;
+        }
+
+        .blob:nth-child(3) {
+            width: 300px;
+            height: 300px;
+            top: 40%;
+            left: 40%;
+            animation-delay: -2s;
+            background: #e9c46a;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-40px, 40px) scale(1.15); }
+        }
+
+        /* --- هدر --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(243, 240, 232, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            cursor: pointer;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--primary-orange);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-orange);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-orange);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--text-dark);
+            padding: 4px;
+        }
+
+        /* --- کانتینر اصلی --- */
+        main {
+            flex: 1;
+            padding: 100px 5% 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .page {
+            display: none;
+            width: 100%;
+            max-width: 1240px;
+            animation: fadeIn 0.45s ease-out forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- تایپوگرافی عمومی --- */
+        .page-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .page-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+
+        /* --- کارت شیشه‌ای --- */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--card-radius);
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition);
+        }
+
+        /* --- صفحه خانه --- */
+        .hero {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--primary-orange);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 640px;
+            margin: 0 auto 40px;
+            line-height: 1.9;
+        }
+
+        .btn {
+            background: var(--primary-orange);
+            color: #fff;
+            padding: 14px 36px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 6px 18px rgba(201, 111, 74, 0.25);
+            font-family: 'Vazirmatn', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: var(--primary-orange-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(201, 111, 74, 0.35);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-dark);
+            border: 1.5px solid rgba(0, 0, 0, 0.15);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 0, 0, 0.04);
+            border-color: var(--primary-orange);
+            color: var(--primary-orange);
+            box-shadow: none;
+        }
+
+        .btn-danger {
+            background: #c0392b;
+            box-shadow: 0 6px 18px rgba(192, 57, 43, 0.25);
+        }
+
+        .btn-danger:hover {
+            background: #a93226;
+        }
+
+        /* --- گرید ویژگی‌ها --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            padding: 32px 28px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: right;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary-orange);
+            box-shadow: 0 12px 36px rgba(201, 111, 74, 0.12);
+        }
+
+        .feature-card .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--primary-orange-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--primary-orange);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* --- فرم‌ها و ورودی‌ها --- */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        input[type="text"], input[type="password"], input[type="number"], textarea, select {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.6);
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+            color: var(--text-dark);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary-orange);
+            background: #fff;
+            box-shadow: 0 0 0 3px var(--primary-orange-soft);
+        }
+
+        input[readonly] {
+            background: rgba(0, 0, 0, 0.04);
+            color: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        /* --- تب‌ها --- */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            padding-bottom: 0;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 12px 20px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 2.5px solid transparent;
+            transition: var(--transition);
+            margin-bottom: -1px;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-dark);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-orange);
+            border-bottom-color: var(--primary-orange);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* --- چت هوش مصنوعی --- */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 480px;
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            margin-top: 20px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .message {
+            padding: 14px 18px;
+            border-radius: 16px;
+            max-width: 80%;
+            line-height: 1.7;
+            font-size: 0.95rem;
+            word-wrap: break-word;
+        }
+
+        .message.user {
+            background: var(--primary-orange);
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.ai {
+            background: #fff;
+            color: var(--text-dark);
+            align-self: flex-start;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.5);
+            border-top: 1px solid var(--glass-border);
+            gap: 10px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 10px 14px;
+        }
+
+        .chat-input-area input:focus {
+            box-shadow: none;
+            background: transparent;
+        }
+
+        .chat-input-area button {
+            background: var(--primary-orange);
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: 'Vazirmatn', sans-serif;
+            transition: var(--transition);
+        }
+
+        .chat-input-area button:hover {
+            background: var(--primary-orange-hover);
+        }
+
+        /* --- باکس پاسخ هوش مصنوعی و انیمیشن انتظار --- */
+        .ai-response-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            max-width: 85%;
+            align-self: flex-start;
+        }
+
+        .ai-response-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .copy-btn {
+            background: var(--primary-orange-soft);
+            color: var(--primary-orange);
+            border: 1px solid rgba(201, 111, 74, 0.25);
+            border-radius: 8px;
+            padding: 4px 12px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-orange);
+            color: #fff;
+        }
+
+        .ai-response-wrapper .message.ai {
+            max-width: 100%;
+            width: 100%;
+        }
+
+        /* باکس کرم‌رنگ انتظار */
+        .ai-loading-box {
+            background: #fbf6ec;
+            border: 1px solid rgba(201, 111, 74, 0.18);
+            border-radius: 16px;
+            border-bottom-right-radius: 4px;
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            min-width: 220px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .ai-spinner {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 3px solid rgba(201, 111, 74, 0.18);
+            border-top-color: var(--primary-orange);
+            animation: aiSpin 0.9s linear infinite;
+        }
+
+        @keyframes aiSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .ai-loading-label {
+            color: var(--primary-orange);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        /* --- داشبورد --- */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            padding: 24px;
+            text-align: right;
+        }
+
+        .stat-card .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .stat-card .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .stat-card .stat-value.orange {
+            color: var(--primary-orange);
+        }
+
+        /* --- ابزارها --- */
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .tool-card {
+            padding: 28px;
+        }
+
+        .tool-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .result-box {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+            font-weight: 600;
+            color: var(--primary-orange);
+            text-align: center;
+            font-size: 1.1rem;
+            border: 1px dashed rgba(201, 111, 74, 0.3);
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- تنظیمات API --- */
+        .api-settings {
+            padding: 32px;
+            margin-top: 20px;
+        }
+
+        .api-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .api-status.saved {
+            background: rgba(39, 174, 96, 0.12);
+            color: #27ae60;
+        }
+
+        .api-status.not-saved {
+            background: rgba(192, 57, 43, 0.1);
+            color: #c0392b;
+        }
+
+        .api-status .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .api-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* --- فوتر --- */
+        footer {
+            text-align: center;
+            padding: 28px 20px;
+            background: rgba(243, 240, 232, 0.85);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            color: var(--text-muted);
+            margin-top: auto;
+            font-size: 0.85rem;
+        }
+
+        footer p {
+            margin-bottom: 4px;
+        }
+
+        /* --- ریسپانسیو --- */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.6rem; }
+            .features-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 12px 5%; }
+            
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(243, 240, 232, 0.98);
+                backdrop-filter: blur(16px);
+                padding: 16px 0;
+                text-align: center;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+                gap: 0;
+            }
+
+            nav ul.show { display: flex; }
+            nav ul li { padding: 10px 0; }
+
+            .mobile-menu-btn { display: block; }
+
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+            .page-title { font-size: 1.8rem; }
+
+            .tool-grid, .dashboard-grid { grid-template-columns: 1fr; }
+            .chat-container { height: 400px; }
+        }
+
+        /* --- اسکرول بار --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(201, 111, 74, 0.4);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-orange); }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <header>
+        <a href="#home" class="logo" onclick="navigate('home')">مهراد <span>کینگ</span></a>
+        
+        <nav id="navbar">
+            <ul>
+                <li><a href="#home" onclick="navigate('home')" class="nav-link active">خانه</a></li>
+                <li><a href="#dashboard" onclick="navigate('dashboard')" class="nav-link">داشبورد</a></li>
+                <li><a href="#ai" onclick="navigate('ai')" class="nav-link">هوش مصنوعی</a></li>
+                <li><a href="#tools" onclick="navigate('tools')" class="nav-link">ابزارها</a></li>
+                <li><a href="#about" onclick="navigate('about')" class="nav-link">درباره ما</a></li>
+            </ul>
+        </nav>
+
+        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+    </header>
+
+    <main>
+
+        <!-- خانه -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <h1>به پلتفرم <span>مهراد کینگ</span> خوش آمدید</h1>
+                <p>مجموعه‌ای حرفه‌ای از ابزارهای هوشمند، داشبورد مدیریتی و دستیار هوش مصنوعی، طراحی‌شده برای افزایش بهره‌وری و تجربه‌ای لوکس و مدرن.</p>
+                <button class="btn" onclick="navigate('ai')">شروع با هوش مصنوعی</button>
+            </div>
+
+            <div class="features-grid">
+                <div class="glass-card feature-card" onclick="navigate('ai')">
+                    <div class="icon-box">AI</div>
+                    <h3>دستیار هوشمند</h3>
+                    <p>گفتگو با مدل‌های پیشرفته هوش مصنوعی، با قابلیت تنظیمات پیشرفته و مدیریت کلید API.</p>
+                </div>
+                <div class="glass-card feature-card" onclick="navigate('tools')">
+                    <div class="icon-box">T</div>
+                    <h3>جعبه‌ابزار حرفه‌ای</h3>
+                    <p>شمارنده متن، مولد رمز عبور، مبدل ارز و ساعت جهانی، همه در یک مکان.</p>
+                </div>
+                <div class="glass-card feature-card" onclick="navigate('dashboard')">
+                    <div class="icon-box">D</div>
+                    <h3>داشبورد مدیریتی</h3>
+                    <p>نمای کلی از آمار و اطلاعات مهم، با طراحی مینیمال و کاربرپسند.</p>
+                </div>
+                <div class="glass-card feature-card" onclick="navigate('about')">
+                    <div class="icon-box">M</div>
+                    <h3>درباره مهراد کینگ</h3>
+                    <p>با فلسفه طراحی، تکنولوژی‌های استفاده‌شده و چشم‌انداز این پلتفرم آشنا شوید.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- داشبورد -->
+        <section id="dashboard" class="page">
+            <h2 class="page-title">داشبورد <span style="color: var(--primary-orange);">مدیریتی</span></h2>
+            <p class="page-subtitle">نمای کلی از وضعیت پلتفرم و دسترسی سریع به بخش‌های کلیدی.</p>
+
+            <div class="dashboard-grid">
+                <div class="glass-card stat-card">
+                    <div class="stat-label">بازدیدکنندگان امروز</div>
+                    <div class="stat-value orange">۱,۲۴۸</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-label">کاربران فعال</div>
+                    <div class="stat-value">۳۴۲</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-label">ابزارهای در دسترس</div>
+                    <div class="stat-value">۶</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-label">وضعیت سرور</div>
+                    <div class="stat-value" style="color: #27ae60; font-size: 1.3rem;">آنلاین</div>
+                </div>
+            </div>
+
+            <div class="glass-card" style="margin-top: 24px; padding: 28px;">
+                <h3 style="margin-bottom: 12px; font-size: 1.1rem;">دسترسی سریع</h3>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <button class="btn" onclick="navigate('ai')">ورود به هوش مصنوعی</button>
+                    <button class="btn btn-secondary" onclick="navigate('tools')">مشاهده ابزارها</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- هوش مصنوعی -->
+        <section id="ai" class="page">
+            <h2 class="page-title">هوش مصنوعی <span style="color: var(--primary-orange);">Mehrad AI</span></h2>
+            <p class="page-subtitle">دستیار هوشمند شما، با قابلیت اتصال به API خارجی و تنظیمات پیشرفته.</p>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('ai', 'chat')">گفتگو</button>
+                <button class="tab-btn" onclick="switchTab('ai', 'settings')">تنظیمات پیشرفته</button>
+            </div>
+
+            <!-- تب گفتگو -->
+            <div id="ai-chat" class="tab-content active">
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message ai">سلام! من دستیار هوشمند مهراد کینگ هستم. برای استفاده از قابلیت‌های کامل، لطفاً از تب «تنظیمات پیشرفته» کلید API خود را وارد کنید.</div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input-field" placeholder="پیام خود را بنویسید..." onkeypress="handleChatEnter(event)">
+                        <button onclick="sendMessage()">ارسال</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تب تنظیمات -->
+            <div id="ai-settings" class="tab-content">
+                <div class="glass-card api-settings">
+                    <div id="api-status-badge" class="api-status not-saved">
+                        <span class="dot"></span>
+                        <span id="api-status-text">کلید API ذخیره نشده است</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="base-url">Base URL (ثابت و غیرقابل تغییر)</label>
+                        <input type="text" id="base-url" value="https://api.gapgpt.ir/v1" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="api-key-input">کلید API (API Key)</label>
+                        <input type="password" id="api-key-input" placeholder="کلید API خود را وارد کنید...">
+                    </div>
+
+                    <div class="api-actions">
+                        <button class="btn" onclick="saveApiKey()">ذخیره کلید</button>
+                        <button class="btn btn-danger" onclick="deleteApiKey()">حذف کلید</button>
+                    </div>
+
+                    <p style="margin-top: 20px; font-size: 0.8rem; color: var(--text-muted); line-height: 1.8;">
+                        کلید API شما به صورت امن در حافظه مرورگر (localStorage) ذخیره می‌شود و فقط برای اتصال به سرویس هوش مصنوعی استفاده خواهد شد. با کلیک روی «حذف کلید»، اطلاعات پاک شده و امکان جایگزینی فراهم می‌شود.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ابزارها -->
+        <section id="tools" class="page">
+            <h2 class="page-title">جعبه‌ابزار <span style="color: var(--primary-orange);">حرفه‌ای</span></h2>
+            <p class="page-subtitle">مجموعه‌ای از ابزارهای کاربردی برای کارهای روزمره و حرفه‌ای.</p>
+
+            <div class="tool-grid">
+                <!-- شمارنده متن -->
+                <div class="glass-card tool-card">
+                    <h3>شمارنده کلمات و کاراکترها</h3>
+                    <textarea id="text-input" placeholder="متن خود را اینجا بنویسید..." oninput="countText()"></textarea>
+                    <div class="result-box">
+                        <span>کلمات: <span id="word-count" style="color: var(--primary-orange);">۰</span></span>
+                        <span style="margin: 0 16px; color: rgba(0,0,0,0.1);">|</span>
+                        <span>کاراکترها: <span id="char-count" style="color: var(--primary-orange);">۰</span></span>
+                    </div>
+                </div>
+
+                <!-- مولد رمز عبور -->
+                <div class="glass-card tool-card">
+                    <h3>مولد رمز عبور امن</h3>
+                    <div class="form-group">
+                        <label for="pass-length">طول رمز عبور: <span id="pass-length-val">۱۶</span></label>
+                        <input type="range" id="pass-length" min="8" max="64" value="16" oninput="document.getElementById('pass-length-val').textContent = this.value">
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" id="pass-upper" checked> شامل حروف بزرگ</label><br>
+                        <label><input type="checkbox" id="pass-numbers" checked> شامل اعداد</label><br>
+                        <label><input type="checkbox" id="pass-symbols" checked> شامل نمادها</label>
+                    </div>
+                    <button class="btn" onclick="generatePassword()" style="width: 100%;">تولید رمز عبور</button>
+                    <div class="result-box" id="password-result" style="font-family: monospace; letter-spacing: 1px;">-</div>
+                </div>
+
+                <!-- ساعت جهانی -->
+                <div class="glass-card tool-card">
+                    <h3>ساعت جهانی</h3>
+                    <div class="result-box" id="world-clock" style="flex-direction: column; gap: 8px; font-size: 0.95rem;">
+                        <div>تهران: <span id="clock-tehran" style="color: var(--primary-orange);">--:--:--</span></div>
+                        <div>لندن: <span id="clock-london" style="color: var(--primary-orange);">--:--:--</span></div>
+                        <div>نیویورک: <span id="clock-ny" style="color: var(--primary-orange);">--:--:--</span></div>
+                        <div>توکیو: <span id="clock-tokyo" style="color: var(--primary-orange);">--:--:--</span></div>
+                    </div>
+                </div>
+
+                <!-- یادداشت‌برداری -->
+                <div class="glass-card tool-card">
+                    <h3>یادداشت‌برداری سریع</h3>
+                    <textarea id="notes-input" placeholder="یادداشت خود را اینجا بنویسید..." oninput="saveNotes()"></textarea>
+                    <div style="margin-top: 12px; font-size: 0.8rem; color: var(--text-muted);">یادداشت‌ها به صورت خودکار ذخیره می‌شوند.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- درباره ما -->
+        <section id="about" class="page">
+            <h2 class="page-title">درباره <span style="color: var(--primary-orange);">مهراد کینگ</span></h2>
+            <div class="glass-card" style="padding: 40px; margin-top: 20px;">
+                <p style="line-height: 2; font-size: 1.05rem; margin-bottom: 20px;">
+                    پلتفرم <strong>مهراد کینگ</strong> با هدف ارائه یک تجربه دیجیتال یکپارچه، حرفه‌ای و لوکس طراحی شده است. این پلتفرم ترکیبی از ابزارهای هوشمند، داشبورد مدیریتی و دستیار هوش مصنوعی است که با جدیدترین تکنولوژی‌های وب (HTML5, CSS3, Vanilla JS) و بدون نیاز به سرورهای پیچیده، در قالب یک فایل واحد توسعه یافته است.
+                </p>
+                <p style="line-height: 2; font-size: 1.05rem; margin-bottom: 20px;">
+                    طراحی این سایت بر پایه اصول <strong>مینیمالیسم</strong>، <strong>شفافیت (Glassmorphism)</strong> و <strong>کاربرپسندی</strong> بنا شده است. رنگ نارنجی مات به کار رفته در آن، حس گرمی و حرفه‌ای‌گری را توأمان منتقل می‌کند و تمامی اجزا با دقت برای ایجاد تعادل بصری انتخاب شده‌اند.
+                </p>
+                <p style="line-height: 2; font-size: 1.05rem; color: var(--primary-orange); font-weight: 700;">
+                    Mehrad King — جایی که خلاقیت، تکنولوژی و طراحی حرفه‌ای به هم می‌رسند.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© ۲۰۲۴ Mehrad King. تمامی حقوق محفوظ است.</p>
+        <p>طراحی و توسعه با تمرکز بر تجربه کاربری حرفه‌ای</p>
+    </footer>
+
+    <script>
+        // --- روتر ---
+        function navigate(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) targetPage.classList.add('active');
+
+            history.pushState({page: pageId}, pageId, `#${pageId}`);
+
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            const activeLink = document.querySelector(`.nav-link[href="#${pageId}"]`);
+            if (activeLink) activeLink.classList.add('active');
+
+            document.getElementById('navbar').querySelector('ul').classList.remove('show');
+            window.scrollTo(0, 0);
+        }
+
+        window.onpopstate = function(event) {
+            if (event.state && event.state.page) navigate(event.state.page);
+            else navigate('home');
+        };
+
+        window.onload = function() {
+            const hash = window.location.hash.replace('#', '') || 'home';
+            navigate(hash);
+            loadApiKeyStatus();
+            loadNotes();
+            updateClocks();
+            setInterval(updateClocks, 1000);
+        };
+
+        // --- منوی موبایل ---
+        function toggleMenu() {
+            document.getElementById('navbar').querySelector('ul').classList.toggle('show');
+        }
+
+        // --- تب‌ها ---
+        function switchTab(section, tabName) {
+            const sectionEl = document.getElementById(section);
+            sectionEl.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            sectionEl.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            // پیدا کردن دکمه فعال بر اساس متن یا ایندکس
+            const buttons = sectionEl.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                if (btn.textContent.includes(tabName === 'chat' ? 'گفتگو' : 'تنظیمات')) {
+                    btn.classList.add('active');
+                }
+            });
+
+            const targetContent = document.getElementById(`${section}-${tabName}`);
+            if (targetContent) targetContent.classList.add('active');
+        }
+
+        // --- هوش مصنوعی: چت ---
+        function handleChatEnter(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        // حذف ایموجی از متن پاسخ
+        function stripEmojis(text) {
+            return text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{1F000}-\u{1F02F}\u{1F0A0}-\u{1F0FF}\u{1F100}-\u{1F1FF}\u{1F200}-\u{1F2FF}\u{1F900}-\u{1F9FF}\u{1FA70}-\u{1FAFF}]/gu, '');
+        }
+
+        // ساخت باکس پاسخ هوش مصنوعی همراه دکمه کپی
+        function createAiResponseBox(text) {
+            const chatMessages = document.getElementById('chat-messages');
+            const wrapper = document.createElement('div');
+            wrapper.className = 'ai-response-wrapper';
+
+            const toolbar = document.createElement('div');
+            toolbar.className = 'ai-response-toolbar';
+            const copyBtn = document.createElement('button');
+            copyBtn.className = 'copy-btn';
+            copyBtn.textContent = 'کپی پاسخ';
+            copyBtn.onclick = function() {
+                const replyText = wrapper.querySelector('.message.ai').textContent;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(replyText).then(() => {
+                        copyBtn.textContent = 'کپی شد';
+                        setTimeout(() => { copyBtn.textContent = 'کپی پاسخ'; }, 1500);
+                    }).catch(() => {
+                        fallbackCopy(replyText, copyBtn);
+                    });
+                } else {
+                    fallbackCopy(replyText, copyBtn);
+                }
+            };
+            toolbar.appendChild(copyBtn);
+
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'message ai';
+            msgDiv.textContent = text;
+
+            wrapper.appendChild(toolbar);
+            wrapper.appendChild(msgDiv);
+            chatMessages.appendChild(wrapper);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function fallbackCopy(text, btn) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            btn.textContent = 'کپی شد';
+            setTimeout(() => { btn.textContent = 'کپی پاسخ'; }, 1500);
+        }
+
+        // نمایش باکس انتظار (کرم‌رنگ با اسپینر)
+        function showLoadingBox() {
+            const chatMessages = document.getElementById('chat-messages');
+            const wrapper = document.createElement('div');
+            wrapper.className = 'ai-response-wrapper';
+            wrapper.id = 'ai-loading-wrapper';
+
+            const loadingBox = document.createElement('div');
+            loadingBox.className = 'ai-loading-box';
+
+            const spinner = document.createElement('div');
+            spinner.className = 'ai-spinner';
+
+            const label = document.createElement('div');
+            label.className = 'ai-loading-label';
+            label.textContent = 'Mehrad AI در حال پاسخ...';
+
+            loadingBox.appendChild(spinner);
+            loadingBox.appendChild(label);
+            wrapper.appendChild(loadingBox);
+            chatMessages.appendChild(wrapper);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function removeLoadingBox() {
+            const el = document.getElementById('ai-loading-wrapper');
+            if (el) el.remove();
+        }
+
+        async function sendMessage() {
+            const inputField = document.getElementById('chat-input-field');
+            const message = inputField.value.trim();
+            if (!message) return;
+
+            const chatMessages = document.getElementById('chat-messages');
+
+            const userMsgDiv = document.createElement('div');
+            userMsgDiv.className = 'message user';
+            userMsgDiv.textContent = message;
+            chatMessages.appendChild(userMsgDiv);
+
+            inputField.value = '';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // بررسی کلید API
+            const apiKey = localStorage.getItem('mehrad_api_key');
+            if (!apiKey) {
+                setTimeout(() => {
+                    createAiResponseBox('برای استفاده از هوش مصنوعی، لطفاً ابتدا از تب «تنظیمات پیشرفته» کلید API خود را وارد و ذخیره کنید.');
+                }, 400);
+                return;
+            }
+
+            // نمایش باکس انتظار
+            showLoadingBox();
+
+            try {
+                const baseUrl = document.getElementById('base-url').value.trim();
+                const response = await fetch(`${baseUrl}/chat/completions`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${apiKey}`
+                    },
+                    body: JSON.stringify({
+                        model: 'gpt-4o-mini',
+                        messages: [
+                            { role: 'user', content: message }
+                        ]
+                    })
+                });
+
+                removeLoadingBox();
+
+                if (!response.ok) {
+                    let errText = `خطای HTTP ${response.status}`;
+                    try {
+                        const errJson = await response.json();
+                        if (errJson && errJson.error && errJson.error.message) {
+                            errText += ' - ' + errJson.error.message;
+                        }
+                    } catch (e) {}
+                    createAiResponseBox('خطا در دریافت پاسخ از سرور: ' + errText);
+                    return;
+                }
+
+                const data = await response.json();
+                let reply = '';
+                if (data && data.choices && data.choices[0] && data.choices[0].message) {
+                    reply = data.choices[0].message.content || '';
+                }
+                if (!reply) {
+                    reply = 'پاسخی از سرور دریافت نشد.';
+                }
+                reply = stripEmojis(reply).trim();
+                createAiResponseBox(reply);
+            } catch (error) {
+                removeLoadingBox();
+                createAiResponseBox('خطا در ارتباط با API: ' + error.message);
+            }
+        }
+
+        // --- مدیریت API Key ---
+        function loadApiKeyStatus() {
+            const apiKey = localStorage.getItem('mehrad_api_key');
+            const badge = document.getElementById('api-status-badge');
+            const statusText = document.getElementById('api-status-text');
+            const input = document.getElementById('api-key-input');
+
+            if (apiKey) {
+                badge.className = 'api-status saved';
+                statusText.textContent = 'کلید API ذخیره شده است';
+                input.value = apiKey;
+            } else {
+                badge.className = 'api-status not-saved';
+                statusText.textContent = 'کلید API ذخیره نشده است';
+                input.value = '';
+            }
+        }
+
+        function saveApiKey() {
+            const input = document.getElementById('api-key-input');
+            const key = input.value.trim();
+            if (!key) {
+                alert('لطفاً کلید API را وارد کنید.');
+                return;
+            }
+            localStorage.setItem('mehrad_api_key', key);
+            loadApiKeyStatus();
+            alert('کلید API با موفقیت ذخیره شد.');
+        }
+
+        function deleteApiKey() {
+            if (!confirm('آیا از حذف کلید API مطمئن هستید؟')) return;
+            localStorage.removeItem('mehrad_api_key');
+            document.getElementById('api-key-input').value = '';
+            loadApiKeyStatus();
+            alert('کلید API حذف شد.');
+        }
+
+        // --- ابزارها ---
+        function countText() {
+            const text = document.getElementById('text-input').value;
+            document.getElementById('char-count').textContent = text.length.toLocaleString('fa-IR');
+            const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+            document.getElementById('word-count').textContent = words.toLocaleString('fa-IR');
+        }
+
+        function generatePassword() {
+            const length = parseInt(document.getElementById('pass-length').value);
+            const useUpper = document.getElementById('pass-upper').checked;
+            const useNumbers = document.getElementById('pass-numbers').checked;
+            const useSymbols = document.getElementById('pass-symbols').checked;
+
+            let chars = 'abcdefghijklmnopqrstuvwxyz';
+            if (useUpper) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            if (useNumbers) chars += '0123456789';
+            if (useSymbols) chars += '!@#$%^&*()_+~`|}{[]:;?><,./-=';
+
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('password-result').textContent = password;
+        }
+
+        function updateClocks() {
+            const now = new Date();
+            const options = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+
+            document.getElementById('clock-tehran').textContent = now.toLocaleTimeString('fa-IR', { ...options, timeZone: 'Asia/Tehran' });
+            document.getElementById('clock-london').textContent = now.toLocaleTimeString('fa-IR', { ...options, timeZone: 'Europe/London' });
+            document.getElementById('clock-ny').textContent = now.toLocaleTimeString('fa-IR', { ...options, timeZone: 'America/New_York' });
+            document.getElementById('clock-tokyo').textContent = now.toLocaleTimeString('fa-IR', { ...options, timeZone: 'Asia/Tokyo' });
+        }
+
+        function saveNotes() {
+            const notes = document.getElementById('notes-input').value;
+            localStorage.setItem('mehrad_notes', notes);
+        }
+
+        function loadNotes() {
+            const notes = localStorage.getItem('mehrad_notes');
+            if (notes) document.getElementById('notes-input').value = notes;
+        }
+    </script>
+</body>
+</html>
